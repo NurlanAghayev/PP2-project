@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T08:30:00.000Z" agent="ShelfWise" version="24.7.17">
+  <diagram id="shelfwise-model-uml" name="Model &amp; Requests">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="library_request" value="&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;LibraryRequest&lt;/b&gt;&lt;/i&gt;&lt;hr&gt;- requestId: String&lt;br&gt;- memberName: String&lt;br&gt;- createdAt: LocalDateTime&lt;hr&gt;+ getRequestId(): String&lt;br&gt;+ getMemberName(): String&lt;br&gt;+ getCreatedAt(): LocalDateTime&lt;br&gt;&lt;i&gt;+ getType(): RequestType&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getRequiredCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;/i&gt;&lt;br&gt;+ getReturnedCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;&lt;i&gt;+ getFee(): BigDecimal&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getDetails(): String&lt;/i&gt;&lt;br&gt;+ toString(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="300" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="borrow_req" value="&lt;b&gt;BorrowRequest&lt;/b&gt;&lt;hr&gt;- SERVICE_FEE: BigDecimal&lt;br&gt;- book: Book&lt;hr&gt;+ getBook(): Book&lt;br&gt;+ getType(): RequestType&lt;br&gt;+ getRequiredCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ getFee(): BigDecimal&lt;br&gt;+ getDetails(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="250" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="return_req" value="&lt;b&gt;ReturnRequest&lt;/b&gt;&lt;hr&gt;- DAILY_LATE_FINE: BigDecimal&lt;br&gt;- book: Book&lt;br&gt;- lateDays: int&lt;hr&gt;+ getBook(): Book&lt;br&gt;+ getLateDays(): int&lt;br&gt;+ getType(): RequestType&lt;br&gt;+ getRequiredCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ getReturnedCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ getFee(): BigDecimal&lt;br&gt;+ getDetails(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="340" y="340" width="270" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reservation_req" value="&lt;b&gt;ReservationRequest&lt;/b&gt;&lt;hr&gt;- RESERVATION_FEE: BigDecimal&lt;br&gt;- book: Book&lt;hr&gt;+ getBook(): Book&lt;br&gt;+ getType(): RequestType&lt;br&gt;+ getRequiredCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ getFee(): BigDecimal&lt;br&gt;+ getDetails(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="640" y="340" width="250" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pack_req" value="&lt;b&gt;CourseReadingPackRequest&lt;/b&gt;&lt;hr&gt;- PACK_FEE: BigDecimal&lt;br&gt;- books: List&amp;lt;Book&amp;gt;&lt;hr&gt;+ getBooks(): List&amp;lt;Book&amp;gt;&lt;br&gt;+ getType(): RequestType&lt;br&gt;+ getRequiredCopies(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ getFee(): BigDecimal&lt;br&gt;+ getDetails(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="920" y="340" width="270" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="book_rec" value="&amp;lt;&amp;lt;record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Book&lt;/b&gt;&lt;hr&gt;- isbn: String&lt;br&gt;- title: String&lt;br&gt;- author: String&lt;br&gt;- genre: Genre&lt;br&gt;- price: BigDecimal" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="490" y="610" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="genre_enum" value="&amp;lt;&amp;lt;enum&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Genre&lt;/b&gt;&lt;hr&gt;PROGRAMMING&lt;br&gt;COMPUTER_SCIENCE&lt;br&gt;MATHEMATICS&lt;br&gt;SCIENCE&lt;br&gt;HISTORY&lt;br&gt;FICTION&lt;hr&gt;+ getDisplayName(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="170" y="610" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="req_type_enum" value="&amp;lt;&amp;lt;enum&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;RequestType&lt;/b&gt;&lt;hr&gt;BORROW&lt;br&gt;RETURN&lt;br&gt;RESERVATION&lt;br&gt;READING_PACK&lt;hr&gt;+ getDisplayName(): String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="60" width="200" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="default_catalog" value="&lt;b&gt;DefaultCatalog&lt;/b&gt;&lt;hr&gt;+ DEFAULT_BUDGET: BigDecimal&lt;br&gt;- BOOKS: List&amp;lt;Book&amp;gt;&lt;hr&gt;+ getBooks(): List&amp;lt;Book&amp;gt;&lt;br&gt;+ getInitialInventory(): Map&amp;lt;Book, Integer&amp;gt;&lt;br&gt;+ findByIsbn(String): Optional&amp;lt;Book&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="830" y="610" width="270" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="req_factory" value="&lt;b&gt;RequestFactory&lt;/b&gt;&lt;hr&gt;- MEMBER_NAMES: List&amp;lt;String&amp;gt;&lt;br&gt;- catalog: List&amp;lt;Book&amp;gt;&lt;br&gt;- counter: AtomicInteger&lt;hr&gt;+ syncCounter(int): void&lt;br&gt;+ createRandomRequest(): LibraryRequest" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="920" y="70" width="270" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inh_borrow" style="endArrow=block;endFill=0;html=1;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="borrow_req" target="library_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_return" style="endArrow=block;endFill=0;html=1;exitX=0.5;exitY=0;entryX=0.4;entryY=1;" edge="1" parent="1" source="return_req" target="library_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_res" style="endArrow=block;endFill=0;html=1;exitX=0.5;exitY=0;entryX=0.6;entryY=1;" edge="1" parent="1" source="reservation_req" target="library_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_pack" style="endArrow=block;endFill=0;html=1;exitX=0.5;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="pack_req" target="library_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc_book_genre" style="endArrow=open;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="book_rec" target="genre_enum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_cat_book" style="endArrow=open;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="default_catalog" target="book_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_req_type" style="endArrow=open;dashed=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="library_request" target="req_type_enum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_factory_req" value="creates" style="endArrow=open;dashed=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="req_factory" target="library_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_borrow_book" style="endArrow=open;html=1;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="borrow_req" target="book_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_return_book" style="endArrow=open;html=1;exitX=0.5;exitY=1;entryX=0.4;entryY=0;" edge="1" parent="1" source="return_req" target="book_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_res_book" style="endArrow=open;html=1;exitX=0.5;exitY=1;entryX=0.6;entryY=0;" edge="1" parent="1" source="reservation_req" target="book_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_pack_book" style="endArrow=open;html=1;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="pack_req" target="book_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
