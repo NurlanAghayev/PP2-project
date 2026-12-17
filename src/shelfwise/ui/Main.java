@@ -13,7 +13,7 @@ public class Main {
 
     public static void main(String[] args) {
         EventLog<LogEntry> log = new EventLog<>();
-        InventoryManager inventory = new InventoryManager(DefaultCatalog.books(), new BigDecimal("300.00"));
+        InventoryManager inventory = new InventoryManager(DefaultCatalog.getBooks(), new BigDecimal("300.00"));
         RequestQueue queue = new RequestQueue();
         RequestProcessor processor = new RequestProcessor(inventory, queue, log);
         StateFileService files = new StateFileService();
@@ -30,7 +30,7 @@ public class Main {
             }
         }
 
-        RequestGenerator generator = new RequestGenerator(queue, DefaultCatalog.books(), log);
+        RequestGenerator generator = new RequestGenerator(queue, DefaultCatalog.getBooks(), log);
         Thread generatorThread = new Thread(generator, "request-generator");
         generatorThread.setDaemon(true);
         generatorThread.start();

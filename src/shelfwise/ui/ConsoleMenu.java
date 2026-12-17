@@ -86,7 +86,7 @@ public class ConsoleMenu {
     }
 
     private void viewPending() {
-        List<LibraryRequest> pending = queue.snapshot();
+        List<LibraryRequest> pending = queue.getPendingRequests();
         if (pending.isEmpty()) {
             System.out.println("No pending requests.");
             return;

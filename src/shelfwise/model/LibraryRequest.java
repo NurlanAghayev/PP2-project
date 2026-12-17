@@ -51,6 +51,8 @@ public abstract class LibraryRequest {
 
     public abstract String getDetails();
 
+    public abstract String serializeData();
+
     @Override
     public String toString() {
         return "#" + requestId + " " + getType().name() + " " + memberName + " " + getDetails();

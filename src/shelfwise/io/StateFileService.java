@@ -28,8 +28,8 @@ public class StateFileService {
             lines.add(String.join(SEP, "BOOK", b.isbn(), b.title(), b.author(),
                     b.genre().name(), b.price().toPlainString(), String.valueOf(e.getValue())));
         }
-        for (LibraryRequest r : queue.snapshot()) {
-            lines.add(String.join(SEP, "REQUEST", r.getType().name(), r.getId(),
+        for (LibraryRequest r : queue.getPendingRequests()) {
+            lines.add(String.join(SEP, "REQUEST", r.getType().name(), r.getRequestId(),
                     r.getMemberName(), r.serializeData()));
         }
         try (BufferedWriter w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {

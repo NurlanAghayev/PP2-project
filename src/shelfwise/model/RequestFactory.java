@@ -18,8 +18,8 @@ public class RequestFactory {
             "Farid N."
     );
 
+    private static final AtomicInteger counter = new AtomicInteger(1);
     private final List<Book> catalog;
-    private final AtomicInteger counter = new AtomicInteger(1);
 
     public RequestFactory(List<Book> catalog) {
         if (catalog == null || catalog.size() < 3) {
@@ -32,8 +32,30 @@ public class RequestFactory {
         this(DefaultCatalog.getBooks());
     }
 
-    public void syncCounter(int nextIdNumber) {
+    public static void syncCounter(int nextIdNumber) {
         counter.updateAndGet(current -> Math.max(current, nextIdNumber));
+    }
+
+    public static void syncCounter(List<LibraryRequest> requests) {
+        if (requests == null || requests.isEmpty()) {
+            return;
+        }
+        int maxId = 0;
+        for (LibraryRequest request : requests) {
+            if (request == null || request.getRequestId() == null) {
+                continue;
+            }
+            String digits = request.getRequestId().replaceAll("\\D+", "");
+            if (!digits.isEmpty()) {
+                try {
+                    maxId = Math.max(maxId, Integer.parseInt(digits));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        if (maxId > 0) {
+            syncCounter(maxId + 1);
+        }
     }
 
     public LibraryRequest createRandomRequest() {

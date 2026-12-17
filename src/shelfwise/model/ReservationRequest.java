@@ -42,4 +42,9 @@ public class ReservationRequest extends LibraryRequest {
     public String getDetails() {
         return "\"" + book.title() + "\"";
     }
+
+    @Override
+    public String serializeData() {
+        return book.isbn();
+    }
 }

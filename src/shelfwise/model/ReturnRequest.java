@@ -60,4 +60,9 @@ public class ReturnRequest extends LibraryRequest {
         }
         return "\"" + book.title() + "\" (" + lateDays + " days late)";
     }
+
+    @Override
+    public String serializeData() {
+        return book.isbn() + ";" + lateDays;
+    }
 }

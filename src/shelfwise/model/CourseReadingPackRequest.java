@@ -60,4 +60,11 @@ public class CourseReadingPackRequest extends LibraryRequest {
                 .map(book -> "\"" + book.title() + "\"")
                 .collect(Collectors.joining(", ", "[", "]"));
     }
+
+    @Override
+    public String serializeData() {
+        return books.stream()
+                .map(Book::isbn)
+                .collect(Collectors.joining(","));
+    }
 }
