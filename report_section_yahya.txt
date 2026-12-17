@@ -1,0 +1,20 @@
+YAHYA RZA - REPORT SECTION
+
+Work allocation row
+Full Name: Yahya Rza | Student ID: 000023373 | Approximate % of Work Done: ~33% | What was Done: Main class and console menu, input validation, Save State / Load State (including loading from the command-line argument), sample library_save.txt, Library Statistics with the Stream API.
+
+Classes I wrote
+shelfwise.ui.Main, shelfwise.ui.ConsoleMenu, shelfwise.io.StateFileService, shelfwise.io.StateFileException, shelfwise.service.StatisticsService
+
+Console menu
+Main builds the objects (inventory, queue, processor, log), optionally loads a save file, starts the RequestGenerator thread as a daemon and hands control to ConsoleMenu. The menu loop reads a number and picks the action with a switch expression. The header line shows pending requests, budget, processed and failed counts, which are read from the processor's history every time the menu is drawn. ConsoleMenu does no business logic. It prints, reads input and calls the services.
+
+Input validation
+Every read goes through two small helpers. readInt returns an empty OptionalInt when the text is not a number, so a letter never throws an exception. The menu then prints a message and shows the menu again. Unknown menu numbers, a book number that is not in the list and a zero or negative order quantity are rejected the same way. If the input stream ends, the loop stops cleanly instead of spinning. The custom exceptions from the business layer (InsufficientCopiesException, InsufficientBudgetException) are caught in the menu, printed and written to the activity log.
+
+Save / Load
+The save file is plain text with one record per line: BUDGET;amount, BOOK;isbn;title;author;GENRE;price;copies, and REQUEST;TYPE;id;member;data. Requests are written in queue order, and the request-specific data (for example the days late on a return, or the list of ISBNs in a reading pack) comes from serializeData(), which each request class implements itself. Because of that, the save code never checks which subclass it has.
+Loading reads the whole file into temporary lists first and only then replaces the inventory, budget and queue. If any line is broken (unknown record, bad number, unknown genre, negative copies, unknown ISBN) the load stops with an error that names the line, and the current state is left alone. The same code runs for the menu option and for the command-line argument. If the argument file is bad, the program prints the error and starts with the default catalog and budget. Both reading and writing use try-with-resources.
+
+Library Statistics
+StatisticsService works on the list of processed requests and the inventory. Processed and failed counts use filter and count, income uses filter, map and reduce with BigDecimal, requests per type use groupingBy with counting into an EnumMap, the most requested book uses flatMap, groupingBy and max, and the low-stock list uses filter, map and sorted.
