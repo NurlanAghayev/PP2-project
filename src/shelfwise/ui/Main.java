@@ -30,7 +30,7 @@ public class Main {
             }
         }
 
-        RequestGenerator generator = new RequestGenerator(queue, DefaultCatalog.getBooks(), log);
+        RequestGenerator generator = new RequestGenerator(queue, inventory, log);
         Thread generatorThread = new Thread(generator, "request-generator");
         generatorThread.setDaemon(true);
         generatorThread.start();

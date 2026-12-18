@@ -22,7 +22,7 @@ Compile (from project root):
   javac -d out $(find src -name "*.java")
 
 Run with default catalog and budget:
-  java -cp out shelfwise.Main
+  java -cp out shelfwise.ui.Main
 
 Run by loading a saved state file:
-  java -cp out shelfwise.Main library_save.txt
+  java -cp out shelfwise.ui.Main library_save.txt
